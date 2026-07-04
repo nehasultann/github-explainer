@@ -143,10 +143,6 @@ Priority areas:
 - Performance optimizations
 - Accessibility improvements
 
-## License
-
-MIT License - see LICENSE file for details
-
 ## Documentation
 
 - **CHECKLIST.md** - Setup checklist

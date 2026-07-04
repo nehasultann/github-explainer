@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 340px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2328;
+    }
+    p {
+      margin: 0 0 12px 0;
+      color: #656d76;
+      line-height: 1.5;
+    }
+    .provider-section {
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      background: #f6f8fa;
+    }
+    .provider-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1f2328;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #1a7f37;
+      color: white;
+      font-weight: 600;
+    }
+    .badge.paid {
+      background: #bf8700;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 8px 0 6px 0;
+      color: #1f2328;
+      font-size: 12px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      box-sizing: border-box;
+      background: white;
+    }
+    input:focus {
+      outline: none;
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 13px;
+      box-sizing: border-box;
+      background: white;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: #0969da;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover {
+      background: #0860ca;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+    .status.success {
+      background: #dafbe1;
+      color: #1a7f37;
+      border: 1px solid #4ac776;
+    }
+    .status.error {
+      background: #ffebe9;
+      color: #cf222e;
+      border: 1px solid #ffcecb;
+    }
+    .links {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #d0d7de;
+    }
+    a {
+      color: #0969da;
+      text-decoration: none;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .small {
+      font-size: 11px;
+      color: #656d76;
+    }
+  </style>
+</head>
+<body>
+  <h2>GitHub Explainer</h2>
+  <p>Choose a FREE API provider to start explaining GitHub files.</p>
+
+  <div class="provider-section">
+    <div class="provider-title">
+      <span>🆓 Google Gemini</span>
+      <span class="badge">FREE</span>
+    </div>
+    <p class="small">Completely free, 1500 requests/day, no credit card needed</p>
+  </div>
+
+  <div class="provider-section" style="opacity: 0.8;">
+    <div class="provider-title">
+      <span>⚡ Anthropic Claude</span>
+      <span class="badge paid">$5 FREE</span>
+    </div>
+    <p class="small">$5 free credits (~5000 files), better quality, then $0.001/file</p>
+  </div>
+
+  <label for="provider">Choose Provider</label>
+  <select id="provider">
+    <option value="gemini">Google Gemini (FREE Forever)</option>
+    <option value="anthropic">Anthropic Claude ($5 free credits)</option>
+  </select>
+
+  <label for="apiKey">API Key</label>
+  <input type="password" id="apiKey" placeholder="Enter your API key">
+
+  <button id="saveBtn">Save API Key</button>
+
+  <div id="status" class="status"></div>
+
+  <div class="links">
+    <div id="geminiLink">
+      <a href="https://aistudio.google.com/app/apikey" target="_blank">Get FREE Gemini API key →</a>
+    </div>
+    <div id="anthropicLink" style="display:none;">
+      <a href="https://console.anthropic.com/settings/keys" target="_blank">Get Anthropic API key →</a>
+    </div>
+  </div>
+
+  <script src="popup-free.js"></script>
+</body>
+</html>

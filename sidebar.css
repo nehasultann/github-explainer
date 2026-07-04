@@ -1,0 +1,125 @@
+/* sidebar.css */
+
+#gh-explainer-sidebar {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 380px;
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid #d0d7de;
+  z-index: 9999;
+  overflow-y: auto;
+  transition: right 0.25s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.08);
+}
+
+#gh-explainer-sidebar.open { right: 0; }
+
+.ghe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d0d7de;
+  position: sticky;
+  top: 0;
+  background: #f6f8fa;
+}
+
+.ghe-title { font-weight: 600; font-size: 14px; color: #1f2328; }
+.ghe-close { background: none; border: none; cursor: pointer; font-size: 16px; color: #656d76; padding: 2px 6px; border-radius: 4px; }
+.ghe-close:hover { background: #d0d7de; }
+
+.ghe-body { padding: 16px; }
+
+.ghe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ghe-cache-tag {
+  font-size: 10px;
+  background: rgba(0,0,0,0.08);
+  padding: 1px 5px;
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+.ghe-section { margin-bottom: 16px; }
+.ghe-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #656d76;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.ghe-text { color: #1f2328; line-height: 1.6; }
+.ghe-breaks { color: #cf222e; }
+.ghe-warn { color: #9a6700; background: #fff8c5; padding: 8px 10px; border-radius: 6px; border-left: 3px solid #d4a72c; }
+
+.ghe-part {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #f6f8fa;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #d0d7de;
+}
+.ghe-fn { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; color: #0550ae; }
+.ghe-fn-desc { color: #656d76; font-size: 12px; }
+
+.ghe-deps { display: flex; flex-wrap: wrap; gap: 5px; }
+.ghe-dep {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 11px;
+  background: #ddf4ff;
+  color: #0550ae;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid #b6e3ff;
+}
+
+.ghe-loading { display: flex; align-items: center; gap: 10px; color: #656d76; padding: 20px 0; }
+.ghe-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid #d0d7de;
+  border-top-color: #0969da;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ghe-error {
+  padding: 12px;
+  background: #ffebe9;
+  color: #cf222e;
+  border-radius: 6px;
+  border: 1px solid #ffcecb;
+}
+
+/* Dark mode — GitHub has dark mode */
+@media (prefers-color-scheme: dark) {
+  #gh-explainer-sidebar { background: #0d1117; border-color: #30363d; }
+  .ghe-header { background: #161b22; border-color: #30363d; }
+  .ghe-title { color: #e6edf3; }
+  .ghe-text { color: #e6edf3; }
+  .ghe-label { color: #8b949e; }
+  .ghe-part { background: #161b22; border-color: #30363d; }
+  .ghe-fn-desc { color: #8b949e; }
+  .ghe-dep { background: #0d419d30; color: #79c0ff; border-color: #1f6feb; }
+  .ghe-warn { background: #2d2208; border-color: #9e6a03; color: #d29922; }
+}

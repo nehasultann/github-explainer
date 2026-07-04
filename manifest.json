@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Explainer",
+  "version": "1.0",
+  "description": "Explains any GitHub file in plain English.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://github.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["https://github.com/*/*/blob/*"],
+    "js": ["content.js"],
+    "css": ["sidebar.css"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup/popup-free.html"
+  }
+}
